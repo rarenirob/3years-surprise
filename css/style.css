@@ -1,0 +1,778 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    background:linear-gradient(
+    135deg,
+    #5d3a66,
+    #7d5a8f,
+    #a27bb6,
+    #d4b5e8);
+
+    background-size:400% 400%;
+    animation:bgMove 12s ease infinite;
+
+    overflow-x:hidden;
+    position:relative;
+}
+
+body::before,
+body::after{
+    content:"";
+    position:fixed;
+    border-radius:50%;
+    filter:blur(100px);
+    z-index:0;
+}
+
+body::before{
+    width:500px;
+    height:500px;
+    background:rgba(255,255,255,.18);
+    top:-150px;
+    left:-150px;
+    animation:move1 12s ease-in-out infinite alternate;
+}
+
+body::after{
+    width:450px;
+    height:450px;
+    background:rgba(255,255,255,.15);
+    right:-150px;
+    bottom:-150px;
+    animation:move2 10s ease-in-out infinite alternate;
+}
+
+.container{
+
+    width:92%;
+    max-width:380px;
+
+    background:rgba(255,255,255,.88);
+    backdrop-filter:blur(18px);
+
+    border-radius:22px;
+
+    padding:30px;
+
+    text-align:center;
+
+    box-shadow:0 20px 45px rgba(0,0,0,.18);
+
+    animation:popup .7s ease;
+
+    position:relative;
+    z-index:999;
+}
+
+img{
+    width:220px;
+    height:220px;
+    object-fit:cover;
+    border-radius:18px;
+    margin-bottom:20px;
+}
+
+h1{
+    color:#c084d2;
+    margin-bottom:10px;
+}
+
+p{
+    margin-bottom:20px;
+    line-height:1.8;
+}
+
+input,
+textarea{
+
+    width:100%;
+
+    padding:14px;
+
+    border-radius:12px;
+
+    border:1px solid #ddd;
+
+    font-size:16px;
+
+    outline:none;
+
+    position:relative;
+    z-index:9999;
+}
+
+button{
+
+    width:100%;
+
+    padding:14px;
+
+    border:none;
+
+    border-radius:12px;
+
+    background:#c084d2;
+
+    color:white;
+
+    font-size:17px;
+
+    cursor:pointer;
+
+    transition:.35s;
+
+    position:relative;
+
+    z-index:9999;
+
+    pointer-events:auto;
+}
+
+button:hover{
+
+    transform:translateY(-5px);
+
+    box-shadow:0 18px 35px rgba(192,132,210,.45);
+
+}
+/* =========================
+   LETTER
+========================= */
+
+.letter{
+
+    width:92%;
+    max-width:700px;
+
+    padding:40px;
+
+    margin:25px auto;
+
+    border-radius:12px;
+
+    color:#4b3621;
+
+    line-height:2.1;
+
+    background:
+    radial-gradient(circle at top left, rgba(255,255,255,.5), transparent 45%),
+    linear-gradient(180deg,#f8efd8,#efe2bf,#e8d7b0);
+
+    border:2px solid rgba(139,94,60,.25);
+
+    box-shadow:
+    0 20px 45px rgba(0,0,0,.25),
+    inset 0 0 40px rgba(255,255,255,.25),
+    inset 0 0 80px rgba(120,90,40,.08);
+
+    max-height:85vh;
+
+    overflow-y:auto;
+
+    position:relative;
+
+    animation:letterOpen .8s ease;
+
+}
+.letter::before{
+
+    content:"";
+
+    position:absolute;
+
+    inset:0;
+
+    border-radius:12px;
+
+    background:
+    repeating-linear-gradient(
+        0deg,
+        rgba(120,90,40,.02) 0px,
+        rgba(120,90,40,.02) 2px,
+        transparent 2px,
+        transparent 6px
+    );
+
+    pointer-events:none;
+
+}
+.letter p{
+
+    font-family:"Georgia", serif;
+
+    font-size:18px;
+
+    color:#5b4636;
+
+    text-align:justify;
+
+}
+@keyframes letterOpen{
+
+    from{
+        opacity:0;
+        transform:translateY(80px) scale(.96);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0) scale(1);
+    }
+
+}
+
+/* =========================
+   HEARTS
+========================= */
+
+.hearts{
+
+    position:fixed;
+
+    inset:0;
+
+    overflow:hidden;
+
+    pointer-events:none;
+
+    z-index:1;
+
+}
+
+.hearts span{
+
+    position:absolute;
+
+    bottom:-60px;
+
+    font-size:24px;
+
+    animation:float 8s linear infinite;
+
+}
+
+.hearts span:nth-child(1){left:10%;animation-delay:0s;}
+.hearts span:nth-child(2){left:25%;animation-delay:1s;}
+.hearts span:nth-child(3){left:40%;animation-delay:2s;}
+.hearts span:nth-child(4){left:60%;animation-delay:3s;}
+.hearts span:nth-child(5){left:80%;animation-delay:4s;}
+.hearts span:nth-child(6){left:90%;animation-delay:5s;}
+
+@keyframes float{
+
+    from{
+
+        transform:translateY(0) scale(.7);
+
+        opacity:1;
+
+    }
+
+    to{
+
+        transform:translateY(-110vh) scale(1.4);
+
+        opacity:0;
+
+    }
+
+}
+
+
+
+.sparkle{
+
+    position:fixed;
+
+    color:white;
+
+    font-size:15px;
+
+    opacity:.7;
+
+    pointer-events:none;
+
+    animation:sparkle 8s linear infinite;
+
+    z-index:1;
+
+}
+
+@keyframes sparkle{
+
+    0%{
+
+        transform:translateY(110vh) scale(.4);
+
+        opacity:0;
+
+    }
+
+    20%{
+
+        opacity:1;
+
+    }
+
+    100%{
+
+        transform:translateY(-120px) scale(1.3);
+
+        opacity:0;
+
+    }
+
+}
+
+
+
+.sunflower{
+
+    position:fixed;
+
+    top:-80px;
+
+    font-size:34px;
+
+    pointer-events:none;
+
+    animation:fall 8s linear infinite;
+
+    z-index:1;
+
+}
+
+.sunflower:nth-child(1){left:5%;animation-delay:0s;}
+.sunflower:nth-child(2){left:20%;animation-delay:1s;}
+.sunflower:nth-child(3){left:35%;animation-delay:2s;}
+.sunflower:nth-child(4){left:55%;animation-delay:3s;}
+.sunflower:nth-child(5){left:75%;animation-delay:4s;}
+.sunflower:nth-child(6){left:90%;animation-delay:5s;}
+
+@keyframes fall{
+
+    from{
+
+        transform:translateY(-120px) rotate(0deg);
+
+        opacity:1;
+
+    }
+
+    to{
+
+        transform:translateY(110vh) rotate(360deg);
+
+        opacity:0;
+
+    }
+
+}
+/* =========================
+   SUNFLOWER GARDEN
+========================= */
+
+.sunflowerPage{
+    width:100%;
+    height:100vh;
+
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+
+    position:relative;
+    overflow:hidden;
+    text-align:center;
+
+    animation:popup .8s ease;
+}
+
+/* Bouquet */
+
+.bouquet{
+
+    width:220px;
+
+    animation:
+    bouquetUp 1.5s ease forwards,
+    bouquetHide .8s ease forwards 2.6s;
+
+}
+
+@keyframes bouquetUp{
+
+    from{
+        transform:translateY(350px) scale(.5);
+        opacity:0;
+    }
+
+    to{
+        transform:translateY(0) scale(1);
+        opacity:1;
+    }
+
+}
+
+@keyframes bouquetHide{
+
+    to{
+        opacity:0;
+        transform:scale(.5);
+    }
+
+}
+
+/* Flowers */
+
+.flowers{
+
+    position:absolute;
+    inset:0;
+    pointer-events:none;
+
+}
+
+.flowers span{
+
+    position:absolute;
+
+    width:70px;
+    height:70px;
+
+    background-size:contain;
+    background-repeat:no-repeat;
+    background-position:center;
+
+    background-image:url("images/sunflower-small.png");
+
+    opacity:0;
+
+    animation:flowerFly 3s ease forwards;
+
+}
+
+.flowers span:nth-child(1){left:48%;top:58%;animation-delay:.2s;}
+.flowers span:nth-child(2){left:48%;top:58%;animation-delay:.4s;}
+.flowers span:nth-child(3){left:48%;top:58%;animation-delay:.6s;}
+.flowers span:nth-child(4){left:48%;top:58%;animation-delay:.8s;}
+.flowers span:nth-child(5){left:48%;top:58%;animation-delay:1s;}
+.flowers span:nth-child(6){left:48%;top:58%;animation-delay:1.2s;}
+.flowers span:nth-child(7){left:48%;top:58%;animation-delay:1.4s;}
+.flowers span:nth-child(8){left:48%;top:58%;animation-delay:1.6s;}
+
+@keyframes flowerFly{
+
+    0%{
+        opacity:0;
+        transform:translate(0,0) scale(.2);
+    }
+
+    25%{
+        opacity:1;
+    }
+
+    100%{
+
+        opacity:0;
+
+        transform:
+        translate(
+        calc((var(--x,.5)-.5)*800px),
+        calc((var(--y,.5)-.5)*800px))
+        rotate(720deg)
+        scale(1.4);
+
+    }
+
+}
+
+/* Big Flower */
+
+.bigFlower{
+
+    position:fixed;
+
+    left:50%;
+    top:42%;
+
+    transform:translate(-50%,-50%) scale(0);
+
+    font-size:0;
+
+    line-height:1;
+
+    opacity:0;
+
+    z-index:9999;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    text-shadow:
+        0 0 15px rgba(255,215,0,.5),
+        0 0 30px rgba(255,215,0,.35);
+
+    animation:bigFlowerZoom 1.8s ease forwards;
+
+    animation-delay:3s;
+
+}
+@keyframes bigFlower{
+
+    from{
+
+        transform:scale(.2);
+
+        opacity:0;
+
+    }
+
+    to{
+
+        transform:scale(1);
+
+        opacity:1;
+
+    }
+
+}
+
+.sunflowerPage h1{
+
+    color:white;
+
+    margin-top:300px;
+
+    opacity:0;
+
+    animation:fadeIn .8s forwards;
+
+    animation-delay:3.5s;
+
+}
+
+.sunflowerPage button{
+
+    margin-top:25px;
+
+    opacity:0;
+
+    animation:fadeIn .8s forwards;
+
+    animation-delay:4s;
+
+}
+
+@keyframes fadeIn{
+
+    to{
+        opacity:1;
+    }
+
+}
+
+/* Mobile */
+
+@media(max-width:768px){
+
+    .container,
+    .letter{
+
+        width:92%;
+
+        padding:20px;
+
+    }
+
+    button{
+
+        min-height:52px;
+
+        font-size:18px;
+
+    }
+
+    input,
+    textarea{
+
+        min-height:50px;
+
+        font-size:16px;
+
+    }
+
+    .bigFlower{
+
+        width:180px;
+        height:180px;
+
+    }
+
+}
+
+/* Background Animation */
+
+@keyframes bgMove{
+
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+
+}
+
+@keyframes popup{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(40px) scale(.95);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0) scale(1);
+
+    }
+
+}
+
+@keyframes move1{
+
+    from{
+        transform:translate(0,0);
+    }
+
+    to{
+        transform:translate(80px,60px);
+    }
+
+}
+
+@keyframes move2{
+
+    from{
+        transform:translate(0,0);
+    }
+
+    to{
+        transform:translate(-80px,-60px);
+    }
+
+}
+
+/* Touch Fix */
+
+button,
+input,
+textarea{
+
+    position:relative;
+    z-index:9999;
+
+}
+
+.hearts,
+.sparkle,
+.sunflower,
+.flowers,
+.bigFlower{
+
+    pointer-events:none;
+
+}
+
+.container,
+.letter{
+
+    position:relative;
+    z-index:999;
+
+}
+@keyframes bigFlowerZoom{
+
+    0%{
+        transform:translate(-50%,-50%) scale(0);
+        font-size:0;
+        opacity:0;
+    }
+
+    20%{
+        opacity:1;
+    }
+
+    60%{
+        transform:translate(-50%,-50%) scale(1.15);
+        font-size:110px;
+    }
+
+    100%{
+        transform:translate(-50%,-50%) scale(1);
+        font-size:135px;
+        opacity:1;
+    }
+
+}
+.polaroid{
+
+    background:white;
+
+    padding:12px 12px 45px;
+
+    border-radius:8px;
+
+    box-shadow:
+    0 15px 35px rgba(0,0,0,.25);
+
+    display:inline-block;
+
+    transform:rotate(-3deg);
+
+    transition:.4s;
+
+}
+
+.polaroid:hover{
+
+    transform:rotate(0deg) scale(1.05);
+
+}
+
+.polaroid img{
+
+    width:100%;
+
+    max-width:320px;
+
+    display:block;
+
+    border-radius:4px;
+
+}
+
+.caption{
+
+    margin-top:15px;
+
+    color:#555;
+
+    font-family:"Georgia",serif;
+
+    font-size:18px;
+
+}
